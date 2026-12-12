@@ -84,34 +84,33 @@ The PWM value is then sent to a PWM-enabled digital pin using `analogWrite()`.
 
 ### 7. Program
 
-```cpp
+
 const int potPin = A0;
 const int ledPin = 9;
 
-void setup() {
-  pinMode(ledPin, OUTPUT);
-  Serial.begin(9600);
+void setup()
+{
+    pinMode(ledPin, OUTPUT);
+    Serial.begin(9600);
 }
 
-void loop() {
-  // Read potentiometer value
-  int potValue = analogRead(potPin);
+void loop()
+{
+    int potValue = analogRead(potPin);
 
-  // Convert 0-1023 to 0-255
-  int pwmValue = map(potValue, 0, 1023, 0, 255);
+    int pwmValue = map(potValue, 0, 1023, 0, 255);
 
-  // Set LED brightness
-  analogWrite(ledPin, pwmValue);
+    analogWrite(ledPin, pwmValue);
 
-  // Display values on Serial Monitor
-  Serial.print("Potentiometer: ");
-  Serial.print(potValue);
-  Serial.print("  PWM: ");
-  Serial.println(pwmValue);
+    Serial.print("Potentiometer: ");
+    Serial.print(potValue);
 
-  delay(10);
+    Serial.print(" PWM: ");
+    Serial.println(pwmValue);
+
+    delay(10);
 }
-```
+
 
 ### 8. Output
 
@@ -127,13 +126,12 @@ When the potentiometer is rotated:
 
 **Serial Monitor output:**
 
-```text
-Potentiometer: 0    PWM: 0
-Potentiometer: 256  PWM: 64
-Potentiometer: 512  PWM: 128
-Potentiometer: 768  PWM: 191
-Potentiometer: 1023 PWM: 255
-```
+Potentiometer value	PWM value	LED condition
+0	0	OFF
+256	64	Dim
+512	128	Medium
+768	191	Bright
+1023	255	Maximum brightness
 
 ### 9. Result
 
